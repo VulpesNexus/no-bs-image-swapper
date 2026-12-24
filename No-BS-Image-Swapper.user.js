@@ -377,7 +377,7 @@
         ) : []
       };
     } catch (err) {
-      console.warn('[Image Swap] Could not load saved rules:', err);
+      console.warn('[NBSIS] Could not load saved rules:', err);
       return { ...defaults, rules: [], assets: [] };
     }
   }
@@ -386,7 +386,7 @@
     try {
       GM_setValue(STORAGE_KEY, JSON.stringify(settings));
     } catch (err) {
-      alert('Image Swap could not save its configuration: ' + err.message);
+      alert('No-BS Image Swapper could not save its configuration: ' + err.message);
       settings = loadSettings();
       refreshRules();
       requestFullScan();
@@ -452,7 +452,7 @@
           /^data:image\/(?:png|jpeg|gif|webp|avif|bmp|svg\+xml|x-icon);base64,/.test(data)
           ? data : null);
       } catch (err) {
-        console.warn('[Image Swap] Uploaded image cannot be read:', assetId, err);
+        console.warn('[NBSIS] Uploaded image cannot be read:', assetId, err);
         cache.set(assetId, null);
       }
     }
@@ -533,7 +533,7 @@
       if (fromLibrary) $('assetLibraryStatus').textContent = success;
       else $('uploadStatus').textContent = success;
     } catch (err) {
-      console.error('[Image Swap] Local upload failed:', err);
+      console.error('[NBSIS] Local upload failed:', err);
       uploadError('Could not store this image: ' + err.message +
         '. Try a smaller file; available browser storage varies.');
       if (!fromLibrary) $('uploadStatus').textContent = '';
@@ -571,7 +571,7 @@
       try {
         const compiled = compileRule(draftPreview, assetCache);
         if (compiled) activeRules.push(compiled);
-      } catch (err) { console.warn('[Image Swap] Invalid live preview:', err); }
+      } catch (err) { console.warn('[NBSIS] Invalid live preview:', err); }
     }
     for (const rule of settings.rules) {
       if (rule.enabled === false || !scheduleMatches(rule.schedule, now)) continue;
@@ -582,7 +582,7 @@
           if (!draftPreview || rule.id !== editingId) activeRules.push(compiled);
         }
       } catch (err) {
-        console.warn('[Image Swap] Ignoring invalid rule:', rule.id, err);
+        console.warn('[NBSIS] Ignoring invalid rule:', rule.id, err);
       }
     }
   }
@@ -702,10 +702,12 @@
   function recordStyle(entry, node, property, applied) {
     if (!entry.styleRecords) entry.styleRecords = [];
     const style = node.style;
-    entry.styleRecords.push({ node, property,
-      original: style.getPropertyValue(property),
-      originalPriority: style.getPropertyPriority(property), applied });
+    const original = style.getPropertyValue(property);
+    const originalPriority = style.getPropertyPriority(property);
     style.setProperty(property, applied, 'important');
+    // Read the value back: the browser may shorten it ("-1 -1" becomes "-1").
+    entry.styleRecords.push({ node, property, original, originalPriority,
+      applied: style.getPropertyValue(property) });
   }
 
   function restoreStyleRecords(entry) {
@@ -1039,7 +1041,7 @@
         if (!el.isConnected) restoreOverride(entry);
       }
     } catch (err) {
-      console.error('[Image Swap] Failed to apply a replacement:', err);
+      console.error('[NBSIS] Failed to apply a replacement:', err);
     } finally {
       fullScanNeeded = false;
       pendingRoots.clear();
@@ -1765,7 +1767,7 @@
         try { GM_setValue(key, savedData); }
         catch (restoreErr) {
           restoreError = restoreErr;
-          console.error('[Image Swap] Could not restore image data:', restoreErr);
+          console.error('[NBSIS] Could not restore image data:', restoreErr);
         }
       }
       settings = loadSettings();
@@ -2611,7 +2613,7 @@
   function unregisterMenuCommand(label) {
     if (!menuCommandIds.has(label)) return;
     try { GM_unregisterMenuCommand(menuCommandIds.get(label)); }
-    catch (err) { console.warn('[Image Swap] Could not remove a menu command:', err); }
+    catch (err) { console.warn('[NBSIS] Could not remove a menu command:', err); }
     menuCommandIds.delete(label);
   }
 
@@ -2638,7 +2640,7 @@
         for (const command of MENU_COMMANDS.slice(1)) registerMenuCommand(command);
       }
     } catch (err) {
-      console.warn('[Image Swap] Could not update menu commands:', err);
+      console.warn('[NBSIS] Could not update menu commands:', err);
     }
     menuContextLabel = label;
   }
@@ -2686,7 +2688,7 @@
     setTimeout(() => { swallowDragClick = false; }, 0);
     // A drag must not accidentally open the editor or toggle replacements.
     try { GM_setValue(STORAGE_KEY, JSON.stringify(settings)); }
-    catch (err) { console.warn('[Image Swap] Could not save the floating button position:', err); }
+    catch (err) { console.warn('[NBSIS] Could not save the floating button position:', err); }
     render();
     if (event.type === 'pointercancel') swallowDragClick = false;
   }

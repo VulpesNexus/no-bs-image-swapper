@@ -18,7 +18,10 @@
         rotation: 45, mirror: 'horizontal' } },
     { id: 'photo-rule', name: 'Image rule', enabled: true, mode: 'selector', scope: '*',
       pattern: '', selector: '#photo', replacement,
-      appearance: { fit: 'cover', x: 35, y: 65, width: 140, rotation: 90, mirror: 'horizontal' } }
+      appearance: { fit: 'cover', x: 35, y: 65, width: 140, rotation: 90, mirror: 'horizontal' } },
+    { id: 'both-rule', name: 'Both axes rule', enabled: true, mode: 'selector', scope: '*',
+      pattern: '', selector: '#both', replacement,
+      appearance: { fit: 'original', x: 50, y: 50, mirror: 'both' } }
   ];
   const values = new Map([['image-swap-settings-v1', JSON.stringify({
     enabled: true, showButton: false, uiPreferencesVersion: 2, rules, assets: []
@@ -41,7 +44,8 @@
 <body>
   <div id="wall" style="background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%2250%22%3E%3C%2Fsvg%3E')">Text stays upright</div>
   <img id="photo" alt="Photo target">
-  <script>document.querySelector('#photo').src = picture;</script>
+  <img id="both" alt="Mirror target">
+  <script>for (const id of ['photo', 'both']) document.getElementById(id).src = picture;</script>
   <script src="../No-BS-Image-Swapper.user.js"></script>
   <script>
     let tries = 0;
@@ -107,6 +111,12 @@
         if (image.style.objectPosition !== '35% 15%' ||
             getComputedStyle(photo).objectPosition !== '35% 15%')
           throw Error('image alignment nudge did not match live page preview');
+        const both = document.querySelector('#both');
+        if (!both.style.scale) throw Error('mirror on both axes was not applied');
+        commands.get('Toggle image replacements')();
+        await settle();
+        if (both.style.scale)
+          throw Error('mirror on both axes was not undone: ' + both.style.scale);
         document.body.dataset.acceptance = 'PASS';
       } catch (error) {
         document.body.dataset.acceptance = 'FAIL';
