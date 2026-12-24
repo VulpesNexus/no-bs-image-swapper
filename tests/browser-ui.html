@@ -251,8 +251,8 @@
     const storedText = ui.querySelector('.help-popover:not([hidden])')?.textContent || '';
     check(!stored.open && storedText.includes('userscript manager storage'), 'stored images help does not expand section');
     check(storedText.includes('up to 10 MiB') && storedText.includes('up to 48 MiB') &&
-      storedText.includes('no storage measurement') && storedText.includes('about 64 MiB'),
-      'stored images help states caps and evidence');
+      storedText.includes("script's own caps") && storedText.includes('about 64 MiB'),
+      'stored images help states caps');
     const veil = ui.querySelector('#veil');
     storedHelp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true, cancelable: true }));
     check(!veil.hidden && !ui.querySelector('.help-popover:not([hidden])'), 'Escape closes help before panel');

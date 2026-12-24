@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         No-BS Image Swapper
 // @namespace    https://github.com/VulpesNexus/no-bs-image-swapper
-// @version      1.8.1
+// @version      1.8.2
 // @description  Persistent image replacement with named rules, reusable settings, overlap warnings, and live previews.
 // @author       Vixen420
 // @license      GPL-3.0-or-later
@@ -1354,7 +1354,7 @@
           <div id="ruleList"></div>
           <details id="uploadsSection" style="margin-top:12px">
             <summary style="cursor:pointer"><strong>Stored images</strong> <span id="assetsCount" class="tiny"></span></summary>
-            <p id="storedImagesHelp" hidden>Each upload may be up to ${bytesText(MAX_IMAGE_BYTES)}, and all uploads together up to ${bytesText(MAX_TOTAL_BYTES)}. These are script caps; the repository records no storage measurement or rationale for the values. Base64 encoding makes a full ${bytesText(MAX_TOTAL_BYTES)} about ${bytesText(Math.ceil(MAX_TOTAL_BYTES * 4 / 3))} before other overhead. Actual capacity depends on the browser, userscript manager, and free disk space, so a save can fail below these caps. Uploads stay in userscript manager storage. Applied images become visible to scripts on that page, so avoid confidential files. Deleting browser or userscript storage also deletes the images.</p>
+            <p id="storedImagesHelp" hidden>Each upload may be up to ${bytesText(MAX_IMAGE_BYTES)}, and all uploads together up to ${bytesText(MAX_TOTAL_BYTES)}. These are the script's own caps. Base64 encoding makes a full ${bytesText(MAX_TOTAL_BYTES)} about ${bytesText(Math.ceil(MAX_TOTAL_BYTES * 4 / 3))} before other overhead. Actual capacity depends on the browser, userscript manager, and free disk space, so a save can fail below these caps. Uploads stay in userscript manager storage. Applied images become visible to scripts on that page, so avoid confidential files. Deleting browser or userscript storage also deletes the images.</p>
             <div class="upload-controls"><label for="assetLibraryUpload">Upload local image</label>
               <input id="assetLibraryUpload" type="file" accept=".png,.jpg,.jpeg,.gif,.webp,.avif,.bmp,.ico,.svg,image/*"></div>
             <div id="assetLibraryStatus" class="tiny" aria-live="polite"></div>
