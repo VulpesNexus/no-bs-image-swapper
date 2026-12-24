@@ -432,7 +432,11 @@
     // The wildcard is preserved while relative URLs are resolved.
     // Lowercase, because URL parsing lowercases a wildcard in the hostname.
     const marker = '__image_swap_wildcard_45d65__';
-    return normalizedURL(pattern.trim().replace(/\*/g, marker)).replaceAll(marker, '*');
+    const marked = pattern.trim().replace(/\*/g, marker);
+    // A leading wildcard may stand for any origin, so it is not resolved against
+    // the page. The stand-in origin only lets the rest be encoded as in a URL.
+    const origin = marked.startsWith(marker) ? 'https://wildcard.invalid/' : '';
+    return normalizedURL(origin + marked).slice(origin.length).replaceAll(marker, '*');
   }
 
   // querySelector() does not accept pseudo-elements; validate their parent selector.

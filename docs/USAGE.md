@@ -2,7 +2,7 @@
 
 ## Create and manage rules
 
-Open *Manage image replacements* from the userscript manager menu. Select *Add manual rule* or *Pick from page*, or run *Pick an image* from the manager menu and click an image or CSS background. Set the website hostname and a replacement image URL or stored image. Match the original by resource URL or CSS selector, then save the rule.
+Open *Manage image replacements* from the userscript manager menu. Select *Add manual rule* or *Pick from page*, or run *Pick an image* from the manager menu and click an image or CSS background. Set the website hostname and a replacement image URL or stored image. Match the original by resource URL or CSS selector, then save the rule. In a resource URL, an asterisk matches any sequence, also at the start: `*logo.png` matches every image address that ends in *logo.png*, on any host.
 
 Right-click an image to use the first manager command: *Edit rule from right-clicked image* for an active replacement, or *New rule from right-clicked image* for an unmodified image. Right-clicking still opens the browser's or website's usual context menu. Tampermonkey may list its commands there as well as in its toolbar menu; Violentmonkey lists them in its toolbar popup.
 

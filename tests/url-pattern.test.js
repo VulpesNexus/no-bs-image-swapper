@@ -24,3 +24,15 @@ test('wildcards in paths and relative patterns still resolve', () => {
   assert.equal(context.normalizedPattern('https://cdn.example/*.png'), 'https://cdn.example/*.png');
   assert.equal(context.normalizedPattern('images/*.png'), 'https://page.example/articles/images/*.png');
 });
+
+test('a leading wildcard matches any website and folder', () => {
+  const matches = (pattern, url) =>
+    context.globRegex(context.normalizedPattern(pattern)).test(context.normalizedURL(url));
+  assert.equal(context.normalizedPattern('*logo.png'), '*logo.png');
+  assert.equal(matches('*logo.png', 'https://cdn.example/a/logo.png'), true);
+  assert.equal(matches('*logo.png', 'logo.png'), true);
+  assert.equal(matches('*logo.png', 'https://cdn.example/a/logo.gif'), false);
+  assert.equal(matches('*://cdn.example/x.png', 'http://cdn.example/x.png'), true);
+  assert.equal(matches('*my logo.png?v=*', 'https://cdn.example/my logo.png?v=2'), true);
+  assert.equal(matches('*', 'https://cdn.example/a/logo.png'), true);
+});
