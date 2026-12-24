@@ -40,3 +40,7 @@ Uploaded images stay in userscript manager storage, but pages can inspect images
 - [Limits and privacy](docs/LIMITATIONS.md)
 - [Development and checks](docs/DEVELOPMENT.md)
 - [Related tools and credits](docs/RELATED-TOOLS.md)
+
+## License
+
+**GPL-3.0-or-later** ([LICENSE](LICENSE)). Copyright © 2026 Vixen420. It comes with no warranty. The Wikipedia content in the screenshots is not covered and keeps its own licenses.

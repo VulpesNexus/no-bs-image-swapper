@@ -4,6 +4,7 @@
 // @version      1.8.1
 // @description  Persistent image replacement with named rules, reusable settings, overlap warnings, and live previews.
 // @author       Vixen420
+// @license      GPL-3.0-or-later
 // @homepageURL  https://github.com/VulpesNexus/no-bs-image-swapper
 // @updateURL   https://raw.githubusercontent.com/VulpesNexus/no-bs-image-swapper/main/No-BS-Image-Swapper.user.js
 // @downloadURL https://raw.githubusercontent.com/VulpesNexus/no-bs-image-swapper/main/No-BS-Image-Swapper.user.js
@@ -17,6 +18,15 @@
 // @grant        GM_unregisterMenuCommand
 // @grant        GM_addValueChangeListener
 // ==/UserScript==
+
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Vixen420
+//
+// No-BS Image Swapper is free software: you may redistribute it and/or modify it
+// under the terms of the GNU General Public License as published by the Free
+// Software Foundation, either version 3 of the License, or (at your option) any
+// later version. It comes with ABSOLUTELY NO WARRANTY. See the file LICENSE, or
+// <https://www.gnu.org/licenses/>, for the full text.
 
 (() => {
   'use strict';
